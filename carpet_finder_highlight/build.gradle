@@ -1,0 +1,64 @@
+plugins {
+    id 'fabric-loom' version '1.18.4'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // MaLiLib 前置（配置界面）：本地 jar，由 Loom 负责 remap
+    modCompileOnly files("libs/malilib-fabric-1.21.8-0.25.7.jar")
+    modLocalRuntime files("libs/malilib-fabric-1.21.8-0.25.7.jar")
+    // MagicLib（配置界面/分类，和 Oh-My-Minecraft-Client 同一套）
+    modCompileOnly files("libs/magiclib-core-fabric-0.8.163-stable.jar")
+    modCompileOnly files("libs/magiclib-malilib-extra-mc1.21.8-fabric-0.8.102-stable.jar")
+    // Mod Menu 联动（可选）：从模组菜单打开配置
+    modCompileOnly files("libs/modmenu-15.0.2.jar")
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version,
+               'minecraft_version': project.minecraft_version,
+               'loader_version': project.loader_version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 21
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+}
+
+// 把构建产物直接放到本工作区约定的 dist/ 目录
+tasks.register('collectJar', Copy) {
+    dependsOn tasks.named('remapJar')
+    from(tasks.named('remapJar').flatMap { it.archiveFile })
+    into(layout.projectDirectory.dir('dist'))
+}
+tasks.named('build') { finalizedBy 'collectJar' }

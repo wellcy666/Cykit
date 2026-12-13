@@ -1,0 +1,12 @@
+# 构建产物
+build/
+.gradle/
+dist/
+*.log
+
+# 开发客户端运行目录（会生成存档/日志/配置，别进仓库）
+run/
+
+# 本地依赖 jar（体积大，需要时重新下载）
+libs/
+tools/gradle-*/

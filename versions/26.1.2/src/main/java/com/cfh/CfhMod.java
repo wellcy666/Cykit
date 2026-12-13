@@ -155,7 +155,7 @@ public class CfhMod implements ClientModInitializer {
     /** 当前维度 id */
     public static String dimensionId() {
         ClientLevel level = mc().level;
-        return level == null ? "minecraft:overworld" : level.dimension().location().toString();
+        return level == null ? "minecraft:overworld" : level.dimension().identifier().toString();
     }
 
     /** 处理一条聊天（命令反馈）文本。 */
@@ -252,8 +252,8 @@ public class CfhMod implements ClientModInitializer {
 
     public static void announceRaw(String text) {
         if (mc().player != null) {
-            mc().player.displayClientMessage(Component.literal(PREFIX).withStyle(ChatFormatting.AQUA)
-                    .append(Component.literal(text).withStyle(ChatFormatting.WHITE)), false);
+            mc().player.sendSystemMessage(Component.literal(PREFIX).withStyle(ChatFormatting.AQUA)
+                    .append(Component.literal(text).withStyle(ChatFormatting.WHITE)));
         }
     }
 

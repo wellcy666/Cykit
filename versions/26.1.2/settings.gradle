@@ -9,4 +9,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'cykit-1.21.9'
+rootProject.name = 'cykit-26.1.2'

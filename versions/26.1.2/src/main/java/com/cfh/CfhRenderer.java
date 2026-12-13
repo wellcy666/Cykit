@@ -1,14 +1,14 @@
 package com.cfh;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -16,6 +16,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.ContainerEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.Shapes;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -70,13 +71,12 @@ public final class CfhRenderer {
         // 穿透：用自建的不测深度线段管线（世界坐标，稳定不抖）；建不起来就退回普通描边
         RenderType type = CfhValues.through() ? CfhXrayType.get() : null;
         if (type == null) {
-            type = RenderType.lines();
+            type = CfhLinesType.get();
         }
         VertexConsumer lines = buffers.getBuffer(type);
 
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
-        RenderSystem.lineWidth((float) CfhValues.outlineWidth());
 
         int drawn = 0;
         for (HighlightTarget t : nearest) {
@@ -92,18 +92,27 @@ public final class CfhRenderer {
                 // 实体目标：只画实体本身；实体走了就什么都不画，绝不退回方块框
                 if (CfhValues.entities()) {
                     for (Entity e : containerEntities(level, t, 2.0)) {
-                        ShapeRenderer.renderLineBox(pose.last(), lines, e.getBoundingBox().inflate(0.03),
-                                r, g, b, 1.0f);
+                        AABB bb = e.getBoundingBox().inflate(0.03);
+                        drawBox(pose, lines, bb, r, g, b);
                     }
                 }
             } else {
                 AABB box = new AABB(t.x, t.y, t.z, t.x + 1.0, t.y + 1.0, t.z + 1.0).inflate(0.004);
-                ShapeRenderer.renderLineBox(pose.last(), lines, box, r, g, b, 1.0f);
+                drawBox(pose, lines, box, r, g, b);
             }
         }
         pose.popPose();
-        RenderSystem.lineWidth(1.0f);
         buffers.endBatch(type);
+    }
+
+    /**
+     * 画一个 AABB 的线框。26.1.2 移除了 ShapeRenderer.renderLineBox，
+     * 改用 ShapeRenderer.renderShape + Shapes.create(AABB)（内部 forAllEdges 画 12 条边）。
+     */
+    private static void drawBox(PoseStack pose, VertexConsumer lines, AABB box, float r, float g, float b) {
+        int color = ARGB.colorFromFloat(r, g, b, 1.0f);
+        ShapeRenderer.renderShape(pose, lines, Shapes.create(box), 0.0, 0.0, 0.0, color,
+                (float) CfhValues.outlineWidth());
     }
 
     /** 取该格里（或紧贴该格）的容器类实体，玩家与普通生物一律不算。 */

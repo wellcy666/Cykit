@@ -1,9 +1,10 @@
 package com.cfh;
 
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,15 +14,16 @@ import java.util.Locale;
 public final class CfhHud {
 
     private static final int LIST_MAX = 6;
+    private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("cykit", "finder_hud");
 
     private CfhHud() {
     }
 
     public static void register() {
-        HudRenderCallback.EVENT.register(CfhHud::onHud);
+        HudElementRegistry.addLast(HUD_ID, CfhHud::onHud);
     }
 
-    private static void onHud(GuiGraphics g, DeltaTracker deltaTracker) {
+    private static void onHud(GuiGraphicsExtractor g, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         if (!CfhValues.enabled() || !CfhValues.hud() || mc.level == null || mc.player == null
                 || mc.options.hideGui || mc.screen != null) {
@@ -45,7 +47,7 @@ public final class CfhHud {
         int x = 6;
         int y = 6;
         g.fill(x - 3, y - 3, x + 135, y + 11 + rows * lineH, 0x66000000);
-        g.drawString(mc.font, String.format(Locale.ROOT, "CYtool  %d", sorted.size()),
+        g.text(mc.font, String.format(Locale.ROOT, "CYtool  %d", sorted.size()),
                 x, y, 0xFF8FD6FF, false);
 
         int yy = y + 11;
@@ -58,7 +60,7 @@ public final class CfhHud {
                     t.count() == null ? "" : " ×" + t.count(),
                     Math.sqrt(CfhRenderer.distSq(t, px, py, pz)),
                     t.y + 0.5 > py + 0.5 ? "  ↑" : t.y + 0.5 < py - 0.5 ? "  ↓" : "");
-            g.drawString(mc.font, text, x + 5, yy, 0xFFE2E2E2, false);
+            g.text(mc.font, text, x + 5, yy, 0xFFE2E2E2, false);
             yy += lineH;
         }
     }

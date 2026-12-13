@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.18.4'
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
 version = project.mod_version
@@ -16,19 +16,17 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // MaLiLib 前置（配置界面）：本地 jar，由 Loom remap
-    modCompileOnly files("libs/malilib-fabric-1.21.10-0.26.8.jar")
-    modLocalRuntime files("libs/malilib-fabric-1.21.10-0.26.8.jar")
+    // MaLiLib 前置（配置界面）：本地 jar（26.x 无混淆，无需 remap）
+    compileOnly files("libs/malilib-fabric-26.1.2-0.28.13.jar")
+    runtimeOnly files("libs/malilib-fabric-26.1.2-0.28.13.jar")
     // MagicLib（配置界面/分类，和 Oh-My-Minecraft-Client 同一套）
-    modCompileOnly files("libs/magiclib-core-fabric-0.8.163-stable.jar")
-    modCompileOnly files("libs/magiclib-malilib-extra-mc1.21.10-fabric-0.8.102-stable.jar")
-    // 运行时把整包放进 run/mods（dev 环境才会展开 bundle 里的子 jar）
+    compileOnly files("libs/magiclib-core-fabric-0.8.163-stable.jar")
+    compileOnly files("libs/magiclib-malilib-extra-mc26.1.2-fabric-0.8.102-stable.jar")
     // Mod Menu 联动（可选）
-    modCompileOnly files("libs/modmenu-17.1.0-beta.2.jar")
+    compileOnly files("libs/modmenu-18.1.0-beta.2.jar")
 }
 
 processResources {
@@ -42,12 +40,12 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     it.options.encoding = 'UTF-8'
-    it.options.release = 21
+    it.options.release = 25
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
@@ -56,10 +54,10 @@ jar {
     }
 }
 
-// 把构建产物直接放到本工作区约定的 dist/ 目录
+// 把构建产物直接放到本工作区约定的 dist/ 目录（26.x 无 remapJar，直接用 jar）
 tasks.register('collectJar', Copy) {
-    dependsOn tasks.named('remapJar')
-    from(tasks.named('remapJar').flatMap { it.archiveFile })
+    dependsOn tasks.named('jar')
+    from(tasks.named('jar').flatMap { it.archiveFile })
     into(layout.projectDirectory.dir('dist'))
 }
 tasks.named('build') { finalizedBy 'collectJar' }

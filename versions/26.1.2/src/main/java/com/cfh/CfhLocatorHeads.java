@@ -1,15 +1,15 @@
 package com.cfh;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.PlayerSkin;
 
 import java.util.UUID;
 
 /**
- * 玩家定位栏头像（1.21.9 版）：把定位栏上的方位点换成玩家皮肤头像。
+ * 玩家定位栏头像（26.1.2 版）：把定位栏上的方位点换成玩家皮肤头像。
  *
  * <p>头像取自该玩家 {@code PlayerInfo#getSkin().body()} 的皮肤图，UV 用 (8, 8) 那块 8×8 的脸，
  * 皮肤图整体 64×64。只画脸，不做描边/名字/罗盘。
@@ -43,7 +43,7 @@ public final class CfhLocatorHeads {
      *
      * @return true = 已经画了头像（调用方不要再画原图标）；false = 画不了，走原逻辑
      */
-    public static boolean draw(GuiGraphics graphics, UUID uuid, int x, int y, int w, int h) {
+    public static boolean draw(GuiGraphicsExtractor graphics, UUID uuid, int x, int y, int w, int h) {
         if (!enabled() || uuid == null) {
             return false;
         }
@@ -74,7 +74,7 @@ public final class CfhLocatorHeads {
         int dy = cy - dh / 2;
         lastDh = dh;
         lastCenterY = cy;
-        net.minecraft.client.gui.components.PlayerFaceRenderer.draw(graphics, skin, dx, dy, dw);
+        PlayerFaceExtractor.extractRenderState(graphics, skin, dx, dy, dw);
 
         if (CfhValues.locatorBorder()) {
             int color = 0xFF000000 | CfhValues.locatorBorderRgb();
@@ -90,7 +90,7 @@ public final class CfhLocatorHeads {
                 String name = info.getProfile().name();
                 if (name != null && !name.isEmpty()) {
                     int width = mc.font.width(name);
-                    graphics.drawString(mc.font, name, dx + (dw - width) / 2, dy - mc.font.lineHeight - 1, 0xFFFFFFFF, true);
+                    graphics.text(mc.font, name, dx + (dw - width) / 2, dy - mc.font.lineHeight - 1, 0xFFFFFFFF, true);
                 }
             } catch (Throwable ignored) {
             }

@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -141,9 +141,9 @@ public final class CfhFeatures {
             return false;
         }
         int id = menu.containerId;
-        mc.gameMode.handleInventoryMouseClick(id, source, 0, ClickType.PICKUP, player);
-        mc.gameMode.handleInventoryMouseClick(id, targetSlot, 0, ClickType.PICKUP, player);
-        mc.gameMode.handleInventoryMouseClick(id, source, 0, ClickType.PICKUP, player);
+        mc.gameMode.handleContainerInput(id, source, 0, ContainerInput.PICKUP, player);
+        mc.gameMode.handleContainerInput(id, targetSlot, 0, ContainerInput.PICKUP, player);
+        mc.gameMode.handleContainerInput(id, source, 0, ContainerInput.PICKUP, player);
         return true;
     }
 

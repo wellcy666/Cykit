@@ -1,6 +1,6 @@
 # CYKit
 
-客户端小工具集：把 Carpet Org Addition 的 `/finder` 结果画到世界里，另带一批手感与界面增强。
+Masa客户端工具：把 Carpet Org Addition 的 `/finder` 结果画到世界里，另带一批手感与界面增强。
 
 ## 依赖
 

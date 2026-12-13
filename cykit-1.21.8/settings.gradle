@@ -9,4 +9,4 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'carpet-finder-highlight'
+rootProject.name = 'cykit-1.21.8'

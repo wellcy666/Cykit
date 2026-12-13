@@ -48,7 +48,7 @@ versions/1.21.8/    1.21.8 移植版
 
 ## 许可证
 
-本项目采用 **LGPL-3.0**，见 [](LICENSE)。
+本项目采用 **LGPL-3.0**，见 [LICENSE](LICENSE)。
 
 部分功能参考/移植自 Tweakeroo、Oh My Minecraft Client、DDS Tweak（均为 LGPL-3.0），
 对应归属见 [](THIRD_PARTY_NOTICES.md)。

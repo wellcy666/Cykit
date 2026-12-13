@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cfh.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "RenderPipelinesAccessor",
+    "RenderTypeInvoker",
+    "ScreenMixin",
+    "ConnectScreenMixin",
+    "DisconnectedScreenMixin",
+    "LivingEntityMixin",
+    "BlockMixin",
+    "WebBlockMixin",
+    "LocalPlayerMixin",
+    "SlimeBlockMixin",
+    "KeyboardInputMixin",
+    "PlayerFakeSneakMixin",
+    "PlayerGroundSurfaceInvoker",
+    "LocatorBarRendererMixin",
+    "JoinMultiplayerScreenAccessor",
+    "PackSelectionScreenAccessor",
+    "PackSelectionModelAccessor",
+    "NameTagFontFixMixin",
+    "LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "cykit",
+  "version": "${version}",
+  "name": "CYKit",
+  "icon": "assets/cykit/icon.png",
+  "description": "chuan_yi_awa 的客户端工具集：Carpet finder 结果高亮（穿透/HUD/实体描边），后续会加更多功能。",
+  "authors": [
+    "chuan_yi_awa"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.cfh.CfhMod"
+    ],
+    "modmenu": [
+      "com.cfh.CfhModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=21",
+    "fabric-api": "*",
+    "malilib": ">=0.29.0",
+    "magiclib": ">=0.8.784"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "mixins": [
+    "cykit.mixins.json"
+  ]
+}

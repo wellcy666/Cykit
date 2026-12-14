@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cfh.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ScreenMixin",
+    "ConnectScreenMixin",
+    "DisconnectedScreenMixin",
+    "LivingEntityMixin",
+    "BlockMixin",
+    "WebBlockMixin",
+    "LocalPlayerMixin",
+    "SlimeBlockMixin",
+    "KeyboardInputMixin",
+    "PlayerFakeSneakMixin",
+    "PlayerGroundSurfaceInvoker",
+    "LocatorBarMixin",
+    "JoinMultiplayerScreenAccessor",
+    "PackSelectionScreenAccessor",
+    "PackSelectionModelAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

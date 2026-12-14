@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="512" viewBox="0 0 1280 512">
+  <defs>
+    <!-- 墨迹毛边：湍流置换模拟毛笔洇墨 -->
+    <filter id="inkEdge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 更粗粝的毛边，用于印章 -->
+    <filter id="inkEdgeStrong" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.09" numOctaves="4" seed="23" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- 枯笔刷痕：左浓右淡 -->
+    <linearGradient id="strokeFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#111111" stop-opacity="0.92"/>
+      <stop offset="0.55" stop-color="#222222" stop-opacity="0.75"/>
+      <stop offset="0.85" stop-color="#444444" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#666666" stop-opacity="0"/>
+    </linearGradient>
+    <!-- 背景淡墨晕 -->
+    <radialGradient id="wash" cx="0.5" cy="0.42" r="0.65">
+      <stop offset="0" stop-color="#DDDDDD" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#EEEEEE" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sealInk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C03A2B"/>
+      <stop offset="1" stop-color="#A93226"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 白底 + 淡墨晕 -->
+  <rect width="1280" height="512" fill="#FFFFFF"/>
+  <rect width="1280" height="512" fill="url(#wash)"/>
+
+  <!-- 主标题 CYKit：行楷 + 洇墨毛边 -->
+  <text x="640" y="268" text-anchor="middle"
+        font-family="华文行楷, STXingkai, KaiTi, serif"
+        font-size="218" fill="#141414"
+        filter="url(#inkEdge)">CYKit</text>
+
+  <!-- 枯笔刷痕 -->
+  <g filter="url(#inkEdge)">
+    <path d="M 250 342
+             C 340 328, 470 350, 600 344
+             C 720 338, 860 352, 1010 340
+             C 1020 339, 1024 348, 1010 352
+             C 870 362, 730 350, 600 356
+             C 460 362, 330 344, 252 354
+             C 240 355, 240 344, 250 342 Z"
+          fill="url(#strokeFade)"/>
+    <!-- 刷痕中段的飞白缺口 -->
+    <path d="M 620 346 L 660 344 L 655 352 L 618 353 Z" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+
+  <!-- 墨点飞溅 -->
+  <g fill="#1A1A1A" filter="url(#inkEdge)">
+    <circle cx="1076" cy="212" r="7" opacity="0.8"/>
+    <circle cx="1098" cy="238" r="4" opacity="0.55"/>
+    <circle cx="1060" cy="250" r="3" opacity="0.4"/>
+    <circle cx="1118" cy="196" r="2.5" opacity="0.5"/>
+    <circle cx="192" cy="228" r="5" opacity="0.6"/>
+    <circle cx="170" cy="252" r="3" opacity="0.4"/>
+    <circle cx="205" cy="196" r="2.5" opacity="0.45"/>
+  </g>
+
+  <!-- 朱砂印章「川衣」 -->
+  <g transform="translate(1010,392)" filter="url(#inkEdgeStrong)">
+    <rect x="0" y="0" width="118" height="112" rx="8" fill="url(#sealInk)" opacity="0.92"/>
+    <text x="59" y="52" text-anchor="middle"
+          font-family="楷体, KaiTi, STKaiti, serif"
+          font-size="46" fill="#FFFFFF">川</text>
+    <text x="59" y="98" text-anchor="middle"
+          font-family="楷体, KaiTi, STKaiti, serif"
+          font-size="46" fill="#FFFFFF">逸</text>
+    <!-- 印章斑驳留白 -->
+    <circle cx="14" cy="10" r="5" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="106" cy="100" r="4" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="98" cy="8" r="3" fill="#FFFFFF" opacity="0.4"/>
+  </g>
+
+  <!-- 落款小字（印章左侧） -->
+  <text x="990" y="476" text-anchor="end"
+        font-family="华文行楷, STXingkai, KaiTi, serif"
+        font-size="28" fill="#333333" opacity="0.85">chuan_yi_awa</text></svg>

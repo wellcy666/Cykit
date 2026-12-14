@@ -3,6 +3,7 @@
   "id": "cykit",
   "version": "${version}",
   "name": "CYKit",
+  "icon": "assets/cykit/icon.png",
   "description": "chuan_yi_awa 的客户端工具集：Carpet finder 结果高亮（穿透/HUD/实体描边），后续会加更多功能。",
   "authors": [
     "chuan_yi_awa"

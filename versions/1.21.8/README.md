@@ -1,6 +1,6 @@
 # CYKit
 
-chuan_yi_awa 的客户端工具集（mod id `cykit`）。目前第一个功能是 **Finder 高亮**：`/finder` 查完物品后，把命中的容器方块 / 容器类实体在原位置画框，隔墙也能看到。后续功能都往这里加，分类会继续扩展。
+chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 **Finder 高亮**：`/finder` 查完物品后，把命中的容器方块 / 容器类实体在原位置画框，隔墙也能看到。后续功能都往这里加，分类会继续扩展。
 
 - 作者：**chuan_yi_awa**
 - 版本：1.21.8 / 1.21.11（Fabric，纯客户端，服务器不用装）
@@ -32,14 +32,14 @@ chuan_yi_awa 的客户端工具集（mod id `cykit`）。目前第一个功能�
 | HUD 列表 | 左上角最近 6 条：名称 ×数量 · 距离 · 上下 |
 | 热键 | 打开设置默认 **F + C**；启用 / 穿透 / 实体描边 / 自动鞘翅 / 自动图腾 / 禁用界面阴影 / 自动重连 都是「开关 + 热键」一体（OMC 同款，界面里点热键按钮录键） |
 
-## 功能分类（对应 OMC / TweakMyClient）
+## 功能分类（对应 OMC / Tweakermore / TweakMyClient / Fuzz）
 
 | 功能 | 来源 | 行为 |
 | --- | --- | --- |
 | 自动切换鞘翅 | Oh-My-Minecraft-Client `autoSwitchElytra`（逐行对齐） | 下落中且胸甲位不是鞘翅 → 换鞘翅；**滑翔结束后**换回胸甲。判定用 `checkFall`（离地/未滑翔/不在水/不在岩浆/无飘浮），点击用 `menu.containerId` + 快照找槽 + 同 tick 三连击 |
-| 自动移动不死图腾 | TweakMyClient `autoTotem` | 副手不是图腾 → 从背包换一个到副手，副手原物品放回该格 |
+| 自动移动不死图腾 | Tweakermore | 副手不是图腾 → 从背包换一个到副手，副手原物品放回该格 |
 | 禁用界面阴影层 | TweakMyClient `disableGuiShadowLayer` | mixin 掉 `Screen#renderBackground`，界面不再有背景模糊+黑底 |
-| 自动重连 / 重连间隔 | TweakMyClient `autoReconnect` + `autoReconnectInterval` | 断线界面出现后等 N 秒自动重连上次服务器（mixin 记录 `ConnectScreen.startConnecting` 的参数） |
+| 自动重连 / 重连间隔 | Tweakermore | 断线界面出现后等 N 秒自动重连上次服务器（mixin 记录 `ConnectScreen.startConnecting` 的参数） |
 | 跳跃延迟移除 | Fuzz `jumpDelayDisabled` | `LivingEntity#aiStep` 每 tick 把 `noJumpDelay` 清零，连跳无冷却 |
 | 禁用蜜块减速 | Fuzz `honeyBlockSlowDownDisabled` | `Block#getFriction/getSpeedFactor/getJumpFactor` 对蜜块返回 0.6 / 1.0 / 1.0 |
 | 禁用冰块打滑 | Fuzz `iceSlipperinessDisabled` | 冰/浮冰/蓝冰/霜冰 摩擦改回 0.6 |

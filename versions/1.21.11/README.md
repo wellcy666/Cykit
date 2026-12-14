@@ -1,6 +1,6 @@
 # CYKit
 
-chuan_yi_awa 的客户端工具集（mod id `cykit`）。目前第一个功能是 **Finder 高亮**：`/finder` 查完物品后，把命中的容器方块 / 容器类实体在原位置画框，隔墙也能看到。后续功能都往这里加，分类会继续扩展。
+chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 **Finder 高亮**：`/finder` 查完物品后，把命中的容器方块 / 容器类实体在原位置画框，隔墙也能看到。后续功能都往这里加，分类会继续扩展。
 
 - 作者：**chuan_yi_awa**
 - 版本：**1.21.11**（Fabric，纯客户端，服务器不用装）
@@ -34,14 +34,14 @@ chuan_yi_awa 的客户端工具集（mod id `cykit`）。目前第一个功能�
 | 持续时间 | 高亮挂 N 秒（默认 60）后自动消失 |
 | 结果上限 | `maxTargets`（默认 96），超出只保留最近 N 条 |
 
-## 功能分类（对应 OMC / TweakMyClient / Fuzz）
+## 功能分类（对应 OMC / Tweakermore / TweakMyClient / DDS / Fuzz / draggable_lists）
 
 | 功能 | 来源 | 行为 |
 | --- | --- | --- |
 | 自动切换鞘翅 | Oh-My-Minecraft-Client `autoSwitchElytra`（逐行对齐） | 下落中且胸甲位不是鞘翅 → 换鞘翅；**滑翔结束后**换回胸甲。判定用 `checkFall`（离地/未滑翔/不在水/不在岩浆/无飘浮），点击用 `menu.containerId` + 快照找槽 + 同 tick 三连击 |
-| 自动移动不死图腾 | TweakMyClient `autoTotem` | 副手不是图腾 → 从背包换一个到副手，副手原物品放回该格 |
+| 自动移动不死图腾 | Tweakermore | 副手不是图腾 → 从背包换一个到副手，副手原物品放回该格 |
 | 禁用界面阴影层 | TweakMyClient `disableGuiShadowLayer` | mixin 掉 `Screen#renderBackground`，界面不再有背景模糊+黑底 |
-| 自动重连 / 重连间隔 | TweakMyClient `autoReconnect` + `autoReconnectInterval` | 断线界面出现后等 N 秒自动重连上次服务器（mixin 记录 `ConnectScreen.startConnecting` 的参数） |
+| 自动重连 / 重连间隔 | Tweakermore | 断线界面出现后等 N 秒自动重连上次服务器（mixin 记录 `ConnectScreen.startConnecting` 的参数） |
 | 跳跃延迟移除 | Fuzz `jumpDelayDisabled` | `LivingEntity#aiStep` 每 tick 把 `noJumpDelay` 清零，连跳无冷却 |
 | 禁用蜜块减速 | Fuzz `honeyBlockSlowDownDisabled` | `Block#getFriction/getSpeedFactor/getJumpFactor` 对蜜块返回 0.6 / 1.0 / 1.0 |
 | 禁用冰块打滑 | Fuzz `iceSlipperinessDisabled` | 冰/浮冰/蓝冰/霜冰 摩擦改回 0.6 |
@@ -52,9 +52,9 @@ chuan_yi_awa 的客户端工具集（mod id `cykit`）。目前第一个功能�
 | 禁用蛛网减速 | Fuzz `cobwebSlowDownDisabled` | `WebBlock#entityInside` 里跳过 `makeStuckInBlock` |
 | 假潜行 | 自研（`PlayerFakeSneakMixin`） | 始终让服务端认为玩家在潜行（`isShiftKeyDown` 返回 true），可用于躲开一些基于潜行的检测 |
 | 强制潜行 | 自研（`alwaysSneak` / `alwaysSneakInGui`） | 保持潜行状态，界面内也可选是否继续潜行 |
-| 定位栏头像 | 自研（`CfhLocatorHeads` + `LocatorBarRendererMixin`） | 定位栏（Locator Bar）显示目标实体头像，尺寸可调 |
+| 定位栏头像 | DDS | 定位栏（Locator Bar）显示目标实体头像，尺寸可调 |
 | 定位栏名称/边框 | 自研（`locatorNames` / `locatorBorder`） | 定位栏显示实体名称、给定位栏加彩色边框 |
-| 自动进食 | 自研（`CfhAutoEat`） | 饥饿值低于阈值（`autoEatHunger`，默认 14）自动吃食物；可选不减速、跳过有害食物 |
+| 自动进食 | DDS | 饥饿值低于阈值（`autoEatHunger`，默认 14）自动吃食物；可选不减速、跳过有害食物 |
 | 服务器列表拖动 | draggable_lists | 多人游戏列表按住一行上下拖，`ServerList#swap` + 松手 `save()` |
 | 资源包列表拖动 | draggable_lists | 资源包「已启用」列表拖动，调整 `PackSelectionModel.selected` 顺序后 `commit()` |
 

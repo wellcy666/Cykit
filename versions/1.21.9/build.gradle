@@ -60,6 +60,6 @@ jar {
 tasks.register('collectJar', Copy) {
     dependsOn tasks.named('remapJar')
     from(tasks.named('remapJar').flatMap { it.archiveFile })
-    into(layout.projectDirectory.dir('dist'))
+    into(layout.projectDirectory.dir("../../releases/${project.mod_version}"))
 }
 tasks.named('build') { finalizedBy 'collectJar' }

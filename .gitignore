@@ -2,6 +2,7 @@
 build/
 .gradle/
 dist/
+releases/
 *.log
 
 # 开发客户端运行目录（会生成存档/日志/配置，别进仓库）

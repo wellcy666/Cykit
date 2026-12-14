@@ -25,7 +25,7 @@ public class LevelRendererMixin {
      * renderBlockOutline 会被调用两次（半透明 / 非半透明），只挑非半透明那次画，
      * 避免高亮框画两遍。
      */
-    @Inject(method = "renderBlockOutline", at = @At("TAIL"))
+    @Inject(method = "renderBlockOutline", at = @At("HEAD"))
     private void cykit$renderHighlights(MultiBufferSource.BufferSource buffers, PoseStack pose,
                                         boolean translucent, LevelRenderState state, CallbackInfo ci) {
         if (translucent) {

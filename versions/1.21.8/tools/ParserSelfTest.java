@@ -1,7 +1,7 @@
-import com.cfh.FinderParse;
-import com.cfh.FinderParse.Kind;
-import com.cfh.HighlightStore;
-import com.cfh.HighlightTarget;
+import com.cykit.FinderParse;
+import com.cykit.FinderParse.Kind;
+import com.cykit.HighlightStore;
+import com.cykit.HighlightTarget;
 
 /**
  * 纯 Java 自测：不启动游戏，直接校验解析器与仓库逻辑。

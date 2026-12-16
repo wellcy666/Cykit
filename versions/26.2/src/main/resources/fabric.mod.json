@@ -12,10 +12,10 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.cfh.CfhMod"
+      "com.cykit.CykitMod"
     ],
     "modmenu": [
-      "com.cfh.CfhModMenu"
+      "com.cykit.CykitModMenu"
     ]
   },
   "depends": {

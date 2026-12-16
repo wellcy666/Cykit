@@ -8,7 +8,7 @@ import java.util.List;
 public final class HighlightStore {
 
     private final List<HighlightTarget> targets = new ArrayList<>();
-    private int maxTargets = 96;
+    private int maxTargets = 1024;
     private long defaultDurationMs = 60_000L;
 
     public void setMaxTargets(int maxTargets) {

@@ -66,7 +66,7 @@ public final class CykitOptions {
     public static MagicConfigInteger duration = FACTORY.newConfigInteger("duration", 60, 5, 600, true);
 
     @Config(category = CAT_FINDER)
-    public static MagicConfigInteger maxTargets = FACTORY.newConfigInteger("maxTargets", 96, 1, 512, true);
+    public static MagicConfigInteger maxTargets = FACTORY.newConfigInteger("maxTargets", 1024, 1, 4096, true);
 
     @Config(category = CAT_FINDER)
     public static MagicConfigBoolean announce = FACTORY.newConfigBoolean("announce", false);

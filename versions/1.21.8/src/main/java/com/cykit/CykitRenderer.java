@@ -28,7 +28,6 @@ import java.util.List;
  */
 public final class CykitRenderer {
 
-    private static final int MAX_DRAWN = 32;
     private static final int MAX_ENTITIES = 4;
 
     private CykitRenderer() {
@@ -82,9 +81,6 @@ public final class CykitRenderer {
         float alpha = CykitValues.outlineOpacity() / 255.0f;
         int drawn = 0;
         for (HighlightTarget t : nearest) {
-            if (drawn++ >= MAX_DRAWN) {
-                break;
-            }
             int rgb = colorOf(t, now, drawn);
             float r = ((rgb >> 16) & 0xFF) / 255.0f;
             float g = ((rgb >> 8) & 0xFF) / 255.0f;

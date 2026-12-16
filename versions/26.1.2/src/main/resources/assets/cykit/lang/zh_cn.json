@@ -29,7 +29,7 @@
   "cykit.config.option.duration.name": "显示时长",
   "cykit.config.option.duration.comment": "一条结果保留多少秒",
   "cykit.config.option.maxTargets.name": "最大条数",
-  "cykit.config.option.maxTargets.comment": "同时保留多少条结果",
+  "cykit.config.option.maxTargets.comment": "同时保留多少条结果，0 不会生效；上限 4096",
   "cykit.config.option.announce.name": "聊天栏提示",
   "cykit.config.option.announce.comment": "每查到一条新结果，就在聊天栏打一行「[CY] 名称 [x, y, z] ×数量」；默认关",
   "cykit.config.option.debug.name": "调试日志",

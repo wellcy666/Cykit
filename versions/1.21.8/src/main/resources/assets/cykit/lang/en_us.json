@@ -25,7 +25,7 @@
   "cykit.config.option.duration.name": "Duration",
   "cykit.config.option.duration.comment": "How long a result stays highlighted (seconds)",
   "cykit.config.option.maxTargets.name": "Max targets",
-  "cykit.config.option.maxTargets.comment": "How many results are kept at once",
+  "cykit.config.option.maxTargets.comment": "How many results to keep at once; cap 4096",
   "cykit.config.option.announce.name": "Chat announce",
   "cykit.config.option.announce.comment": "Print one [CY] line in chat (name + coords + count) for every new result; off by default",
   "cykit.config.option.debug.name": "Debug log",

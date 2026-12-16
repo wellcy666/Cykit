@@ -27,6 +27,37 @@ jobs:
         with:
           gradle-version: "9.8.0"
 
+      - name: Fetch local dependencies
+        run: |
+          python3 <<'PY'
+          import json, re, urllib.request, pathlib
+          UA = {"User-Agent": "cykit-build"}
+          MC = "${{ matrix.mc }}"
+          GH = "https://github.com/Hendrix-Shen/MagicLib/releases/download/0.8-patch.17/"
+          dir_ = pathlib.Path("versions") / MC / "libs"
+          dir_.mkdir(exist_ok=True)
+
+          def resolve(fname):
+              if fname.startswith("magiclib"):
+                  return GH + fname
+              project = "malilib" if fname.startswith("malilib") else "modmenu"
+              url = f"https://api.modrinth.com/v2/project/{project}/version"
+              for ver in json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA))):
+                  for f in ver["files"]:
+                      if f["filename"] == fname:
+                          return f["url"]
+              raise SystemExit("not found: " + fname)
+
+          gradle = (pathlib.Path("versions") / MC / "build.gradle").read_text()
+          for jar in re.findall(r'files\("libs/([^"]+)"\)', gradle):
+              target = dir_ / jar
+              if target.exists():
+                  continue
+              target.write_bytes(urllib.request.urlopen(
+                  urllib.request.Request(resolve(jar), headers=UA)).read())
+              print("fetched", jar)
+          PY
+
       - name: Read mod version
         id: modver
         run: echo "ver=$(grep '^mod_version=' versions/${{ matrix.mc }}/gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"

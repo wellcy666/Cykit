@@ -32,7 +32,7 @@ jobs:
         run: echo "ver=$(grep '^mod_version=' versions/${{ matrix.mc }}/gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
       - name: Build
-        run: gradle -p versions/${{ matrix.mc }} --no-daemon build
+        run: gradle -p versions/${{ matrix.mc }} --no-daemon --stacktrace build
 
       - uses: actions/upload-artifact@v4
         with:

@@ -14,7 +14,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: [1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3]
+        include:
+          - { mc: "1.21.8", java: 21 }
+          - { mc: "1.21.9", java: 21 }
+          - { mc: "1.21.10", java: 21 }
+          - { mc: "1.21.11", java: 21 }
+          - { mc: "26.1.2", java: 25 }
+          - { mc: "26.2", java: 25 }
+          - { mc: "26.3", java: 25 }
     steps:
       - uses: actions/checkout@v4
 
@@ -78,7 +85,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mc: [1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3]
+        include:
+          - { mc: "1.21.8", java: 21 }
+          - { mc: "1.21.9", java: 21 }
+          - { mc: "1.21.10", java: 21 }
+          - { mc: "1.21.11", java: 21 }
+          - { mc: "26.1.2", java: 25 }
+          - { mc: "26.2", java: 25 }
+          - { mc: "26.3", java: 25 }
     env:
       CF_ID: ${{ secrets.CURSEFORGE_PROJECT_ID }}
     steps:
@@ -106,7 +120,7 @@ jobs:
           changelog: "See the GitHub release notes."
           loaders: fabric
           game-versions: ${{ matrix.mc }}
-          java: 21
+          java: ${{ matrix.java }}
           dependencies: |
             fabric-api(required)
             malilib(required)
@@ -140,4 +154,4 @@ jobs:
             26.1.2
             26.2
             26.3
-          java: 21
+          java: ${{ matrix.java }}

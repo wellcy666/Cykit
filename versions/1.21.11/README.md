@@ -5,7 +5,7 @@ chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 
 - 作者：**chuan_yi_awa**
 - 版本：**1.21.11**（Fabric，纯客户端，服务器不用装）
 - 前置：Fabric API + **MaLiLib**（`>=0.27`）+ **MagicLib**（`>=0.8.784`）
-- 成品：`dist/CYKit-1.21.11-1.0.0.jar`
+- 成品：`dist/CYKit-1.21.11-1.0.4.jar`
 
 ## 配置界面（MagicLib，和 Oh-My-Minecraft-Client 同一套）
 
@@ -32,7 +32,7 @@ chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 
 | 描边粗细 | 1~8 像素，界面拖动立即生效 |
 | HUD 列表 | 左上角最近 6 条：名称 ×数量 · 距离 · 上下 |
 | 持续时间 | 高亮挂 N 秒（默认 60）后自动消失 |
-| 结果上限 | `maxTargets`（默认 96），超出只保留最近 N 条 |
+| 结果上限 | `maxTargets`（默认 1024），超出只保留最近 N 条 |
 
 ## 功能分类（对应 OMC / Tweakermore / TweakMyClient / DDS / Fuzz / draggable_lists）
 
@@ -83,7 +83,7 @@ chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 
 JAVA_HOME="/d/Program Files/Java/jdk25-full" <gradle-9.7.1>/bin/gradle --no-daemon build
 ```
 
-- 工程目录：`versions/1.21.11/` → 成品 `dist/CYKit-1.21.11-1.0.0.jar`
+- 工程目录：`versions/1.21.11/` → 成品 `dist/CYKit-1.21.11-1.0.4.jar`
 - `libs/` 里的 MagicLib 子 jar 只用于编译；dev 运行时把整包放 `run/mods/`（bundle 里的子 jar 才会展开）
 
 ## 结构

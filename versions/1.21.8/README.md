@@ -76,8 +76,8 @@ chuan_yi_awa 的 Masa 附属 mod（mod id `cykit`）。目前第一个功能是 
 JAVA_HOME="/d/Program Files/Java/jdk25-full" <gradle-9.7.1>/bin/gradle --no-daemon build
 ```
 
-- 1.21.8 工程：`mods/carpet_finder_highlight/` → `dist/CYKit-1.0.0.jar`
-- 1.21.11 工程：`mods/carpet_finder_highlight_12111/` → `dist/CYKit-1.21.11-1.0.0.jar`
+- 1.21.8 工程：`mods/carpet_finder_highlight/` → `dist/CYKit-1.0.4.jar`
+- 1.21.11 工程：`mods/carpet_finder_highlight_12111/` → `dist/CYKit-1.21.11-1.0.4.jar`
 - `libs/` 里的 MagicLib 子 jar 只用于编译；dev 运行时把整包放 `run/mods/`（bundle 里的子 jar 才会展开）
 
 ## 结构

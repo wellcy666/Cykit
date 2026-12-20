@@ -10,13 +10,13 @@
 
 | 游戏版本 | 文件 | 前置 |
 |---|---|---|
-| 1.21.8 | `CYKit-1.21.8-1.0.0.jar` | Fabric API + MaLiLib + MagicLib |
-| 1.21.9 | `CYKit-1.21.9-1.0.0.jar` | 同上 |
-| 1.21.10 | `CYKit-1.21.10-1.0.0.jar` | 同上 |
-| 1.21.11 | `CYKit-1.21.11-1.0.0.jar` | 同上（MaLiLib `>=0.27`） |
-| 26.1.2 | `CYKit-26.1.2-1.0.0.jar` | Fabric API + MaLiLib + MagicLib（26.x 版本） |
-| 26.2 | `CYKit-26.2-1.0.0.jar` | 同上（MaLiLib `>=0.29`） |
-| 26.3 | `CYKit-26.3-1.0.0.jar` | 同上 |
+| 1.21.8 | `CYKit-1.21.8-1.0.4.jar` | Fabric API + MaLiLib + MagicLib |
+| 1.21.9 | `CYKit-1.21.9-1.0.4.jar` | 同上 |
+| 1.21.10 | `CYKit-1.21.10-1.0.4.jar` | 同上 |
+| 1.21.11 | `CYKit-1.21.11-1.0.4.jar` | 同上（MaLiLib `>=0.27.21`） |
+| 26.1.2 | `CYKit-26.1.2-1.0.4.jar` | Fabric API + MaLiLib + MagicLib（26.x 版本） |
+| 26.2 | `CYKit-26.2-1.0.4.jar` | 同上（MaLiLib `>=0.29.7`） |
+| 26.3 | `CYKit-26.3-1.0.4.jar` | 同上 |
 
 依赖一览：
 
@@ -48,6 +48,7 @@
 | 自动移动不死图腾 | Tweakermore | 副手没图腾自动从背包补一个 |
 | 自动进食 | DDS | 饱食度低于阈值自动吃，可跳过负面食物、禁用进食减速 |
 | 自动重连 | Tweakermore | 断线后等 N 秒自动回服务器，间隔可调 |
+| 假人 | 自研 | 封装 Carpet `/player`：一键召唤（编号从「尾数起始点」起），准星双击召唤键或专用热键下线（距离可配） |
 | 定位栏头像 | DDS | 定位栏方位点换成玩家皮肤头像，大小可调，可附名称/边框 |
 | 伪潜行 / 始终潜行 | 自研 | 始终潜行 |
 | 列表可拖动 | draggable_lists | 服务器列表 / 资源包列表按住拖动排序 |
@@ -74,7 +75,7 @@ cd versions/26.3
 JAVA_HOME="<jdk25>" <gradle-9.8>/bin/gradle --no-daemon build
 ```
 
-产物统一收集在仓库根 `releases/<mod版本>/`（如 `releases/1.0.0/`），按 mod 版本号分目录。
+产物统一收集在仓库根 `releases/<mod版本>/`（如 `releases/1.0.4/`），按 mod 版本号分目录。
 
 ## 目录结构
 

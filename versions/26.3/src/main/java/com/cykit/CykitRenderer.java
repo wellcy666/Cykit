@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.gizmos.GizmoProperties;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.world.entity.Entity;
@@ -59,50 +60,51 @@ public final class CykitRenderer {
         nearest.sort((a, b) -> Double.compare(distSq(a, px, py, pz), distSq(b, px, py, pz)));
 
         float width = (float) CykitValues.outlineWidth();
-        int drawn = 0;
         for (HighlightTarget t : nearest) {
-            int rgb = colorOf(t, now, drawn);
+            int rgb = colorOf(t);
             int color = (CykitValues.outlineOpacity() << 24) | (rgb & 0xFFFFFF);
 
             if (t.entityTarget) {
                 // 实体目标：只画实体本身；实体走了就什么都不画，绝不退回方块框
                 if (CykitValues.entities()) {
-                    for (Entity e : containerEntities(level, t, 2.0)) {
+                    for (Entity e : containerEntities(level, t)) {
                         AABB bb = e.getBoundingBox().inflate(0.03);
-                        Gizmos.cuboid(bb, GizmoStyle.stroke(color, width));
+                        helpBox(Gizmos.cuboid(bb, GizmoStyle.stroke(color, width)));
                     }
                 }
             } else {
                 AABB box = new AABB(t.x, t.y, t.z, t.x + 1.0, t.y + 1.0, t.z + 1.0).inflate(0.004);
-                Gizmos.cuboid(box, GizmoStyle.stroke(color, width));
+                helpBox(Gizmos.cuboid(box, GizmoStyle.stroke(color, width)));
             }
         }
     }
 
-    /** 取该格里（或紧贴该格）的容器类实体，玩家与普通生物一律不算。 */
-    private static List<Entity> containerEntities(ClientLevel level, HighlightTarget t, double radius) {
+    /** 穿透开着就把线框设为总画在最上层（setAlwaysOnTop），关了走 gizmos 默认深度。 */
+    private static void helpBox(GizmoProperties p) {
+        if (CykitValues.through()) {
+            p.setAlwaysOnTop();
+        }
+    }
+
+    /** 取该格里（或紧贴该格）的容器类实体（矿车/展示框/掉落物），玩家与普通生物一律不算。 */
+    private static List<Entity> containerEntities(ClientLevel level, HighlightTarget t) {
         BlockPos pos = new BlockPos(t.x, t.y, t.z);
-        AABB scan = new AABB(pos).inflate(radius);
+        AABB scan = new AABB(pos).inflate(0.1);
         List<Entity> found = level.getEntities((Entity) null, scan,
-                e -> !(e instanceof Player) && !e.isSpectator() && !e.isRemoved());
+                e -> !e.isSpectator() && !e.isRemoved()
+                        && (e instanceof ItemFrame || e instanceof ItemEntity || e instanceof ContainerEntity));
         List<Entity> out = new java.util.ArrayList<>();
         for (Entity e : found) {
             if (out.size() >= MAX_ENTITIES) {
                 break;
             }
-            boolean sameBlock = e.blockPosition().equals(pos);
-            boolean containerLike = e instanceof ItemFrame
-                    || e instanceof ItemEntity
-                    || e instanceof ContainerEntity;
-            if (sameBlock || containerLike) {
-                out.add(e);
-            }
+            out.add(e);
         }
         return out;
     }
 
     /** 固定颜色优先，否则按容器名散列。 */
-    static int colorOf(HighlightTarget t, long now, int index) {
+    static int colorOf(HighlightTarget t) {
         int fixed = CykitValues.color();
         return fixed >= 0 ? fixed : t.rgb();
     }

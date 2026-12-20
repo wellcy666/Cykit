@@ -8,7 +8,7 @@
   "authors": [
     "chuan_yi_awa"
   ],
-  "license": "MIT",
+  "license": "LGPL-3.0",
   "environment": "client",
   "entrypoints": {
     "client": [
@@ -21,9 +21,9 @@
   "depends": {
     "fabricloader": ">=${loader_version}",
     "minecraft": "~${minecraft_version}",
-    "java": ">=21",
+    "java": ">=25",
     "fabric-api": "*",
-    "malilib": ">=0.25.0",
+    "malilib": ">=0.30.3",
     "magiclib": ">=0.8.784"
   },
   "suggests": {

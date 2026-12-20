@@ -77,9 +77,8 @@ public final class CykitRenderer {
         pose.pushPose();
         pose.translate(-cam.x, -cam.y, -cam.z);
 
-        int drawn = 0;
         for (HighlightTarget t : nearest) {
-            int rgb = colorOf(t, now, drawn);
+            int rgb = colorOf(t);
             float r = ((rgb >> 16) & 0xFF) / 255.0f;
             float g = ((rgb >> 8) & 0xFF) / 255.0f;
             float b = (rgb & 0xFF) / 255.0f;
@@ -87,7 +86,7 @@ public final class CykitRenderer {
             if (t.entityTarget) {
                 // 实体目标：只画实体本身；实体走了就什么都不画，绝不退回方块框
                 if (CykitValues.entities()) {
-                    for (Entity e : containerEntities(level, t, 2.0)) {
+                    for (Entity e : containerEntities(level, t)) {
                         AABB bb = e.getBoundingBox().inflate(0.03);
                         drawBox(pose, lines, bb, r, g, b);
                     }
@@ -114,30 +113,25 @@ public final class CykitRenderer {
                 (float) CykitValues.outlineWidth());
     }
 
-    /** 取该格里（或紧贴该格）的容器类实体，玩家与普通生物一律不算。 */
-    private static List<Entity> containerEntities(ClientLevel level, HighlightTarget t, double radius) {
+    /** 取该格里（或紧贴该格）的容器类实体（矿车/展示框/掉落物），玩家与普通生物一律不算。 */
+    private static List<Entity> containerEntities(ClientLevel level, HighlightTarget t) {
         BlockPos pos = new BlockPos(t.x, t.y, t.z);
-        AABB scan = new AABB(pos).inflate(radius);
+        AABB scan = new AABB(pos).inflate(0.1);
         List<Entity> found = level.getEntities((Entity) null, scan,
-                e -> !(e instanceof Player) && !e.isSpectator() && !e.isRemoved());
+                e -> !e.isSpectator() && !e.isRemoved()
+                        && (e instanceof ItemFrame || e instanceof ItemEntity || e instanceof ContainerEntity));
         List<Entity> out = new java.util.ArrayList<>();
         for (Entity e : found) {
             if (out.size() >= MAX_ENTITIES) {
                 break;
             }
-            boolean sameBlock = e.blockPosition().equals(pos);
-            boolean containerLike = e instanceof ItemFrame
-                    || e instanceof ItemEntity
-                    || e instanceof ContainerEntity;
-            if (sameBlock || containerLike) {
-                out.add(e);
-            }
+            out.add(e);
         }
         return out;
     }
 
     /** 固定颜色优先，否则按容器名散列。 */
-    static int colorOf(HighlightTarget t, long now, int index) {
+    static int colorOf(HighlightTarget t) {
         int fixed = CykitValues.color();
         return fixed >= 0 ? fixed : t.rgb();
     }

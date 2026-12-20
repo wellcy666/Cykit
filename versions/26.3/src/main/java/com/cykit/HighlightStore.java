@@ -48,18 +48,26 @@ public final class HighlightStore {
     public boolean add(int x, int y, int z, String dimension, String label, String count,
                        FinderParse.Kind kind, boolean entityTarget, long now) {
         String key = dimension + "|" + x + "|" + y + "|" + z + "|" + kind;
-        for (HighlightTarget t : this.targets) {
+        for (int i = 0; i < this.targets.size(); i++) {
+            HighlightTarget t = this.targets.get(i);
             if (t.key().equals(key)) {
                 // 同坐标再次出现：续期，不重复画框
                 HighlightTarget refreshed = new HighlightTarget(t.x, t.y, t.z, t.dimension, label,
                         count == null ? t.count : count, t.kind, t.entityTarget, t.createdAt,
                         now + this.defaultDurationMs);
-                this.targets.set(this.targets.indexOf(t), refreshed);
+                this.targets.set(i, refreshed);
                 return false;
             }
         }
         if (this.targets.size() >= this.maxTargets) {
-            this.targets.remove(0);
+            // 满员时淘汰最早过期的（不是最早插入的：刷新过的目标不该被挤掉）
+            int oldest = 0;
+            for (int i = 1; i < this.targets.size(); i++) {
+                if (this.targets.get(i).expireAt < this.targets.get(oldest).expireAt) {
+                    oldest = i;
+                }
+            }
+            this.targets.remove(oldest);
         }
         this.targets.add(new HighlightTarget(x, y, z, dimension, label, count, kind, entityTarget,
                 now, now + this.defaultDurationMs));

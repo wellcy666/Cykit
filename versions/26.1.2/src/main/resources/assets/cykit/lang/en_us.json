@@ -109,5 +109,17 @@
   "cykit.config.option.killMethod.name": "Kill method",
   "cykit.config.option.killMethod.comment": "Pick one of the two schemes, click the button to cycle: double-press spawn key / dedicated hotkey",
   "cykit.config.option.killMethod.value.double_press": "Double-press spawn key",
-  "cykit.config.option.killMethod.value.hotkey": "Dedicated hotkey"
+  "cykit.config.option.killMethod.value.hotkey": "Dedicated hotkey",
+  "cykit.config.group.auto_eat": "§6§lAuto Eat",
+  "cykit.config.group.auto_swap": "§6§lAuto Swap",
+  "cykit.config.group.movement": "§6§lMovement",
+  "cykit.config.group.sneak": "§6§lSneaking",
+  "cykit.config.group.locator": "§6§lLocator Bar",
+  "cykit.config.group.ui": "§6§lUI & Connection",
+  "cykit.config.group.drag": "§6§lList Dragging",
+  "cykit.config.group.finder_highlight": "§6§lFinder Highlight",
+  "cykit.config.group.finder_display": "§6§lFinder Display",
+  "cykit.config.group.finder_tips": "§6§lFinder Tips",
+  "cykit.config.group.generic": "§6§lGeneral",
+  "cykit.config.group.fake_players": "§6§lFake Players"
 }

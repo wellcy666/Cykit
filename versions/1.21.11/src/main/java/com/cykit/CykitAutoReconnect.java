@@ -39,6 +39,10 @@ public final class CykitAutoReconnect {
 
     /** 由 DisconnectedScreenMixin 调用：开始倒计时。 */
     public static void schedule(int seconds) {
+        // 断线界面窗口缩放会重复触发 init：已经在倒计时就不重置剩余时间
+        if (remaining > 0) {
+            return;
+        }
         remaining = Math.max(1, seconds) * 20;
         CykitMod.log("自动重连：将在 " + seconds + " 秒后重连"
                 + (serverData == null ? "（没有上一次的服务器信息）" : " " + serverData.ip));

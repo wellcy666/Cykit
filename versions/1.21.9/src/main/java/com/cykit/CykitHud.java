@@ -44,21 +44,26 @@ public final class CykitHud {
         int lineH = 10;
         int x = 6;
         int y = 6;
-        g.fill(x - 3, y - 3, x + 135, y + 11 + rows * lineH, 0x66000000);
-        g.drawString(mc.font, String.format(Locale.ROOT, "CYtool  %d", sorted.size()),
-                x, y, 0xFF8FD6FF, false);
-
-        int yy = y + 11;
+        String header = String.format(Locale.ROOT, "CYKit  %d", sorted.size());
+        String[] rowTexts = new String[rows];
+        int maxWidth = mc.font.width(header) + 5;
         for (int i = 0; i < rows; i++) {
             HighlightTarget t = sorted.get(i);
-            int rgb = CykitRenderer.colorOf(t, now, i + 1) | 0xFF000000;
-            g.fill(x, yy + 2, x + 2, yy + 7, rgb);
-            String text = String.format(Locale.ROOT, "%s%s  %.0fm%s",
+            rowTexts[i] = String.format(Locale.ROOT, "%s%s  %.0fm%s",
                     t.label(),
                     t.count() == null ? "" : " ×" + t.count(),
                     Math.sqrt(CykitRenderer.distSq(t, px, py, pz)),
                     t.y + 0.5 > py + 0.5 ? "  ↑" : t.y + 0.5 < py - 0.5 ? "  ↓" : "");
-            g.drawString(mc.font, text, x + 5, yy, 0xFFE2E2E2, false);
+            maxWidth = Math.max(maxWidth, mc.font.width(rowTexts[i]) + 7);
+        }
+        g.fill(x - 3, y - 3, x + maxWidth, y + 11 + rows * lineH, 0x66000000);
+        g.drawString(mc.font, header, x, y, 0xFF8FD6FF, false);
+        int yy = y + 11;
+        for (int i = 0; i < rows; i++) {
+            HighlightTarget t = sorted.get(i);
+            int rgb = CykitRenderer.colorOf(t) | 0xFF000000;
+            g.fill(x, yy + 2, x + 2, yy + 7, rgb);
+            g.drawString(mc.font, rowTexts[i], x + 5, yy, 0xFFE2E2E2, false);
             yy += lineH;
         }
     }

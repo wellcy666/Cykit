@@ -27,31 +27,31 @@ public final class CykitMaliConfigs extends MagicConfigGui {
     private static final Map<String, Set<String>> GROUPS = new LinkedHashMap<>();
 
     static {
-        GROUPS.put("§6§l自动进食",
+        GROUPS.put(I18n.tr("cykit.config.group.auto_eat"),
                 Set.of("autoEat", "autoEatHunger", "autoEatNoSlowdown", "autoEatSkipHarmful"));
-        GROUPS.put("§6§l自动换装",
+        GROUPS.put(I18n.tr("cykit.config.group.auto_swap"),
                 Set.of("autoSwitchElytra", "autoTotem"));
-        GROUPS.put("§6§l移动手感",
+        GROUPS.put(I18n.tr("cykit.config.group.movement"),
                 Set.of("jumpDelayDisabled", "honeyBlockSlowDisabled", "iceSlipperinessDisabled",
                         "slimeBlockSlowDisabled", "soulSandSlowDisabled", "usingItemSlowDisabled",
                         "sneakingSlowDisabled", "cobwebSlowDisabled"));
-        GROUPS.put("§6§l潜行",
+        GROUPS.put(I18n.tr("cykit.config.group.sneak"),
                 Set.of("fakeSneak", "alwaysSneak", "alwaysSneakInGui"));
-        GROUPS.put("§6§l玩家定位栏",
+        GROUPS.put(I18n.tr("cykit.config.group.locator"),
                 Set.of("locatorHeads", "locatorHeadSize", "locatorNames", "locatorBorder", "locatorBorderColor"));
-        GROUPS.put("§6§l界面与连接",
+        GROUPS.put(I18n.tr("cykit.config.group.ui"),
                 Set.of("disableGuiShadow", "autoReconnect", "autoReconnectInterval"));
-        GROUPS.put("§6§l列表拖动",
+        GROUPS.put(I18n.tr("cykit.config.group.drag"),
                 Set.of("dragServers", "dragPacks"));
-        GROUPS.put("§6§lFinder 高亮",
+        GROUPS.put(I18n.tr("cykit.config.group.finder_highlight"),
                 Set.of("enabled", "through", "entities", "autoColor", "color"));
-        GROUPS.put("§6§lFinder 显示",
+        GROUPS.put(I18n.tr("cykit.config.group.finder_display"),
                 Set.of("duration", "maxTargets", "outlineWidth", "outlineOpacity", "clearHighlights"));
-        GROUPS.put("§6§lFinder 提示",
+        GROUPS.put(I18n.tr("cykit.config.group.finder_tips"),
                 Set.of("hud", "announce", "debug"));
-        GROUPS.put("§6§l通用",
+        GROUPS.put(I18n.tr("cykit.config.group.generic"),
                 Set.of("openConfig"));
-        GROUPS.put("§6§l假人",
+        GROUPS.put(I18n.tr("cykit.config.group.fake_players"),
                 Set.of("spawnBot", "botPrefix", "botTailStart", "killMethod",
                        "killBot", "killRange", "resetBotCounter"));
     }

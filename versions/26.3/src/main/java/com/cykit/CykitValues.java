@@ -197,9 +197,13 @@ public final class CykitValues {
     // ---------------- 假人 ----------------
 
     /** 假人名前缀，空串回落 bot_。 */
+    /** 假人名前缀：只允许 1~14 位字母数字下划线，非法就回落 bot_（防止拼进 /player 命令出问题）。 */
     public static String botPrefix() {
         String p = CykitOptions.botPrefix.getStringValue();
-        return p == null || p.isBlank() ? "bot_" : p;
+        if (p == null || !p.matches("[A-Za-z0-9_]{1,14}")) {
+            return "bot_";
+        }
+        return p;
     }
 
     /** 尾数起始点：下一个假人编号的起点。 */

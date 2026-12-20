@@ -49,9 +49,10 @@ java {
 }
 
 jar {
-    from('LICENSE') {
+    from('../../LICENSE') {
         rename { "${it}_${project.archives_base_name}" }
     }
+    from('../../THIRD_PARTY_NOTICES.md')
 }
 
 // 把构建产物直接放到本工作区约定的 dist/ 目录（26.x 无 remapJar，直接用 jar）

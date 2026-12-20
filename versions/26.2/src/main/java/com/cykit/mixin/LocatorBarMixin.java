@@ -30,9 +30,6 @@ public class LocatorBarMixin {
 
     @Unique
     private static UUID cykit$uuid;
-    /** 头像左上角 y，用来判断上下箭头该往外顶多少 */
-    @Unique
-    private static int cykit$headY;
 
     @Inject(method = "lambda$extractRenderState$1", at = @At("HEAD"))
     private void cykit$capture(Entity entity, Level level, PartialTickSupplier supplier,
@@ -47,9 +44,6 @@ public class LocatorBarMixin {
     private void cykit$headOrIcon(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
                                   int x, int y, int w, int h, int color) {
         if (CykitLocatorHeads.draw(graphics, cykit$uuid, x, y, w, h)) {
-            // 记下头像位置（居中后的左上角），上下箭头按它做偏移
-            int dh = Math.max(4, Math.round(h * CykitLocatorHeads.scale()));
-            cykit$headY = y + h / 2 - dh / 2;
             return;
         }
         graphics.blitSprite(pipeline, sprite, x, y, w, h, color);
@@ -61,7 +55,7 @@ public class LocatorBarMixin {
                     target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
     private void cykit$pitchArrow(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite,
                                   int x, int y, int w, int h) {
-        int offset = (CykitLocatorHeads.headHeight() - 9) / 2;
+        int offset = (CykitLocatorHeads.headHeight() - h) / 2;
         int newY = y > CykitLocatorHeads.headCenterY() ? y + offset : y - offset;
         graphics.blitSprite(pipeline, sprite, x, newY, w, h);
     }

@@ -116,10 +116,10 @@ public final class CykitOptions {
     public static MagicConfigBooleanHotkeyed fakeSneak = FACTORY.newConfigBooleanHotkeyed("fakeSneak", false);
 
     @Config(category = CAT_FEATURES)
-    public static MagicConfigBooleanHotkeyed alwaysSneak = FACTORY.newConfigBooleanHotkeyed("alwaysSneak", true);
+    public static MagicConfigBooleanHotkeyed alwaysSneak = FACTORY.newConfigBooleanHotkeyed("alwaysSneak", false);
 
     @Config(category = CAT_FEATURES)
-    public static MagicConfigBoolean alwaysSneakInGui = FACTORY.newConfigBoolean("alwaysSneakInGui", true);
+    public static MagicConfigBoolean alwaysSneakInGui = FACTORY.newConfigBoolean("alwaysSneakInGui", false);
 
     @Config(category = CAT_FEATURES)
     public static MagicConfigBooleanHotkeyed locatorHeads = FACTORY.newConfigBooleanHotkeyed("locatorHeads", false);
@@ -206,11 +206,15 @@ public final class CykitOptions {
 
         @Override
         public IConfigOptionListEntry cycle(boolean forward) {
+            // 只有两个方案，正向反向切换都是另一个
             return this == DOUBLE_PRESS ? HOTKEY : DOUBLE_PRESS;
         }
 
         @Override
         public IConfigOptionListEntry fromString(String value) {
+            if (value == null) {
+                return DOUBLE_PRESS;
+            }
             try {
                 return valueOf(value.toUpperCase());
             } catch (IllegalArgumentException e) {

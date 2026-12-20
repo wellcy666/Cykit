@@ -5,8 +5,8 @@ import com.cykit.HighlightTarget;
 
 /**
  * 纯 Java 自测：不启动游戏，直接校验解析器与仓库逻辑。
- * 编译：javac -encoding UTF-8 -d out src/main/java/com/cfh/FinderParse.java \
- *        src/main/java/com/cfh/HighlightTarget.java src/main/java/com/cfh/HighlightStore.java \
+ * 编译：javac -encoding UTF-8 -d out src/main/java/com/cykit/FinderParse.java \
+ *        src/main/java/com/cykit/HighlightTarget.java src/main/java/com/cykit/HighlightStore.java \
  *        tools/ParserSelfTest.java
  * 运行：java -cp out ParserSelfTest
  */
@@ -50,6 +50,11 @@ public final class ParserSelfTest {
         expectNull("not_result_zh_cannot_find", "在周围的容器中找不到钻石");
         expectNull("not_result_tp", "Teleported to [1, 2, 3]");
         expectNull("not_result_distance", "Distance from [0, 0, 0] to [10, 0, 10]: 14.142");
+        expectNull("not_result_village", "最近的村庄位于 [123, 64, -456]");
+        expectNull("not_result_sell", "出售 [1, 2, 3] 的物品");
+        expectNull("not_result_found_garbage", "Found [1, 2, 3] something");
+        check("zh_item_li", "在位于[1, 2, 3]的箱子里找到了64个钻石",
+                Kind.CONTAINER, "箱子", "64个钻石", 1, 2, 3);
 
         // ---------- 新一轮查找标志 ----------
         expectNewRun("head_en", "Found 12 stacks of Diamond in 5 nearby containers", true);
@@ -59,14 +64,15 @@ public final class ParserSelfTest {
         expectNewRun("progress_en", "Searching nearby containers for Diamond: 37%", true);
         expectNewRun("progress_zh", "正在从周围容器中查找钻石：37%", true);
         expectNewRun("result_is_not_head", "Found 64 items in container Chest at [1, 2, 3]", false);
+        expectNewRun("random_cannot_find", "我找不到路了", false);
 
         // ---------- 仓库：去重 / 续期 / 过期 / 上限 ----------
         HighlightStore store = new HighlightStore();
         store.setDefaultDurationMs(1000L);
         long t0 = 100_000L;
-        boolean a = store.add(1, 2, 3, "minecraft:overworld", "Chest", "64", Kind.CONTAINER, t0);
-        boolean b = store.add(1, 2, 3, "minecraft:overworld", "Chest", "64", Kind.CONTAINER, t0 + 500);
-        boolean c = store.add(1, 2, 3, "minecraft:nether", "Chest", "64", Kind.CONTAINER, t0);
+        boolean a = store.add(1, 2, 3, "minecraft:overworld", "Chest", "64", Kind.CONTAINER, false, t0);
+        boolean b = store.add(1, 2, 3, "minecraft:overworld", "Chest", "64", Kind.CONTAINER, false, t0 + 500);
+        boolean c = store.add(1, 2, 3, "minecraft:nether", "Chest", "64", Kind.CONTAINER, false, t0);
         assertEquals("store_new_first", true, a);
         assertEquals("store_dup_second", false, b);
         assertEquals("store_other_dim_new", true, c);
@@ -78,9 +84,9 @@ public final class ParserSelfTest {
 
         HighlightStore capped = new HighlightStore();
         capped.setMaxTargets(2);
-        capped.add(0, 0, 0, "d", "a", null, Kind.BLOCK, t0);
-        capped.add(1, 0, 0, "d", "b", null, Kind.BLOCK, t0);
-        capped.add(2, 0, 0, "d", "c", null, Kind.BLOCK, t0);
+        capped.add(0, 0, 0, "d", "a", null, Kind.BLOCK, false, t0);
+        capped.add(1, 0, 0, "d", "b", null, Kind.BLOCK, false, t0);
+        capped.add(2, 0, 0, "d", "c", null, Kind.BLOCK, false, t0);
         assertEquals("store_cap", 2, capped.size());
         HighlightTarget first = capped.snapshot().get(0);
         assertEquals("store_cap_fifo", 1, first.x);

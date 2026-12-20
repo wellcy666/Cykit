@@ -93,15 +93,17 @@ public class CykitMod implements ClientModInitializer {
     private static boolean autoGuiDone = false;
     private static int shotTicks = 0;
     private static boolean shotDone = false;
+    private static final boolean DEBUG_AUTO_GUI = Boolean.getBoolean("cykit.autogui");
+    private static final String DEBUG_AUTO_SHOT = System.getProperty("cykit.autoshot", "");
 
     /** 仅调试用：-Dcykit.autogui 自动开界面、-Dcykit.autoshot=<路径> 自动截图（绕过窗口遮挡）。 */
     private static void debugHooks(Minecraft mc) {
-        if (Boolean.getBoolean("cykit.autogui") && !autoGuiDone
+        if (DEBUG_AUTO_GUI && !autoGuiDone
                 && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
             autoGuiDone = true;
             openConfig(null);
         }
-        String shotPath = System.getProperty("cykit.autoshot", "");
+        String shotPath = DEBUG_AUTO_SHOT;
         if (!shotPath.isEmpty() && !shotDone
                 && mc.screen instanceof CykitMaliConfigs && ++shotTicks == 120) {
             shotDone = true;
@@ -224,7 +226,7 @@ public class CykitMod implements ClientModInitializer {
             return false;
         }
         net.minecraft.world.phys.AABB scan =
-                new net.minecraft.world.phys.AABB(x, y, z, x + 1.0, y + 1.0, z + 1.0).inflate(0.6);
+                new net.minecraft.world.phys.AABB(x, y, z, x + 1.0, y + 1.0, z + 1.0).inflate(0.1);
         List<net.minecraft.world.entity.Entity> found = mc().level.getEntities(
                 (net.minecraft.world.entity.Entity) null, scan,
                 e -> !(e instanceof net.minecraft.world.entity.player.Player)

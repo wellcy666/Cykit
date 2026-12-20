@@ -70,6 +70,9 @@ public final class CykitFakePlayers {
 
     /** 召唤假人：编号从「尾数起始点」开始，被占用才顺延（/player <名> spawn，Carpet 在发送者脚下生成）。 */
     private static void spawnNext(Minecraft mc) {
+        if (mc.player == null || mc.player.connection == null || mc.level == null) {
+            return;
+        }
         String prefix = CykitValues.botPrefix();
         int n = CykitValues.botTailStart();
         while (isOnline(mc, prefix + n)) {
@@ -96,6 +99,9 @@ public final class CykitFakePlayers {
     }
 
     private static void sendKill(Minecraft mc, String name) {
+        if (mc.player == null || mc.player.connection == null) {
+            return;
+        }
         mc.player.connection.sendCommand("player " + name + " kill");
         feedback(mc, "§a[CY] 已让假人下线 §f" + name);
     }

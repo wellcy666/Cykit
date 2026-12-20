@@ -109,5 +109,17 @@
   "cykit.config.option.killMethod.name": "下线方案",
   "cykit.config.option.killMethod.comment": "两个方案二选一，点按钮循环切换：双击召唤键 / 专用下线热键",
   "cykit.config.option.killMethod.value.double_press": "双击召唤键",
-  "cykit.config.option.killMethod.value.hotkey": "专用下线热键"
+  "cykit.config.option.killMethod.value.hotkey": "专用下线热键",
+  "cykit.config.group.auto_eat": "§6§l自动进食",
+  "cykit.config.group.auto_swap": "§6§l自动换装",
+  "cykit.config.group.movement": "§6§l移动手感",
+  "cykit.config.group.sneak": "§6§l潜行",
+  "cykit.config.group.locator": "§6§l玩家定位栏",
+  "cykit.config.group.ui": "§6§l界面与连接",
+  "cykit.config.group.drag": "§6§l列表拖动",
+  "cykit.config.group.finder_highlight": "§6§lFinder 高亮",
+  "cykit.config.group.finder_display": "§6§lFinder 显示",
+  "cykit.config.group.finder_tips": "§6§lFinder 提示",
+  "cykit.config.group.generic": "§6§l通用",
+  "cykit.config.group.fake_players": "§6§l假人"
 }

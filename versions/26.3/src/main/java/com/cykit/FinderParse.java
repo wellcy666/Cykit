@@ -35,33 +35,38 @@ public final class FinderParse {
     private static final Pattern COORD = Pattern.compile(
             "\\[\\s*(-?\\d{1,9})\\s*[,，]\\s*(-?\\d{1,9})\\s*[,，]\\s*(-?\\d{1,9})\\s*\\]");
 
+    /** 只认这些行首前缀，避免任意带坐标的聊天行被误判成 finder 结果。 */
     private static final Pattern[] ANCHORS = {
-            Pattern.compile("(?i)found"),
-            Pattern.compile("找到"),
-            Pattern.compile("(?i)\\btrade\\b"),
-            Pattern.compile("出售"),
-            Pattern.compile("(?i)container"),
-            Pattern.compile("容器"),
-            Pattern.compile("位于")
+            Pattern.compile("(?i)^found\\b"),
+            Pattern.compile("(?i)^trade\\b"),
+            Pattern.compile("^在"),
+            Pattern.compile("^位于")
     };
 
-    /** 新一轮查找开始 / 查找失败：清空上一批高亮 */
+    /** 新一轮查找开始 / 查找失败：只看 finder 自己的行首，随便一句“找不到”不会清空高亮。 */
     private static final Pattern[] RESET_LINES = {
-            Pattern.compile("(?i)nearby containers"),
-            Pattern.compile("个容器中找到"),
-            Pattern.compile("(?i)searching nearby"),
-            Pattern.compile("正在从周围容器中查找"),
-            Pattern.compile("(?i)could not find"),
-            Pattern.compile("找不到"),
-            Pattern.compile("(?i)no .{0,40}found in range"),
-            Pattern.compile("指定范围内"),
-            Pattern.compile("(?i)too many .{0,40}to count"),
-            Pattern.compile("无法统计")
+            Pattern.compile("(?i)^found\\b.{0,40}\\bnearby containers?\\b"),
+            Pattern.compile("(?i)^searching nearby containers?\\b"),
+            Pattern.compile("(?i)^could not find\\b"),
+            Pattern.compile("(?i)^no\\b.{0,40}\\bfound in range\\b"),
+            Pattern.compile("(?i)^too many\\b.{0,40}\\bto count\\b"),
+            Pattern.compile("^在周围.{0,20}个?容器中"),
+            Pattern.compile("^正在从周围容器中查找"),
+            Pattern.compile("^指定范围内"),
+            Pattern.compile("^无法统计")
     };
+
+    private static final Pattern FORMAT_CODE = Pattern.compile("§.");
+    private static final Pattern WS = Pattern.compile("\\s+");
+    private static final Pattern BRACKETS = Pattern.compile("[()（）]");
+    private static final Pattern COUNT_PREFIX = Pattern.compile("^(\\d+\\s*(?:个|组))");
+    private static final Pattern BEFORE_AT = Pattern.compile("(?i)\\s+at\\s*$");
+    private static final Pattern AFTER_AT = Pattern.compile("(?i)^\\s*at\\b\\s*");
+    private static final Pattern LEADING_AT = Pattern.compile("(?i)^\\s*at\\s*");
 
     private static final Pattern EN_ITEM = Pattern.compile("(?i)^found\\s+(.+?)\\s+in\\s+container\\s+(.+)$");
-    private static final Pattern ZH_ITEM = Pattern.compile("^在位于.*?的(.+?)中找到(?:了)?(.*)$");
-    private static final Pattern ZH_ITEM2 = Pattern.compile("^在(.+?)中找到(?:了)?(.*)$");
+    private static final Pattern ZH_ITEM = Pattern.compile("^在位于.*?的(.+?)(?:中|里)找到(?:了)?(.*)$");
+    private static final Pattern ZH_ITEM2 = Pattern.compile("^在(.+?)(?:中|里)找到(?:了)?(.*)$");
     private static final Pattern EN_BLOCK = Pattern.compile("(?i)^found\\s+(.+?)\\s+(.+)$");
     private static final Pattern ZH_BLOCK = Pattern.compile("^在.*?找到(?:了)?(.*)$");
     private static final Pattern EN_TRADE = Pattern.compile("(?i)^trade\\s+(.+?)\\s+of\\s+(.+?)(?:\\s+sells.*)?$");
@@ -75,7 +80,7 @@ public final class FinderParse {
         if (raw == null) {
             return "";
         }
-        return raw.replaceAll("§.", "").replace('\u00a0', ' ').trim();
+        return FORMAT_CODE.matcher(raw).replaceAll("").replace('\u00a0', ' ').trim();
     }
 
     /** 该行是否是「新一轮查找 / 查找失败」的标志，用于清空上一批高亮。 */
@@ -116,11 +121,12 @@ public final class FinderParse {
         String before = line.substring(0, cm.start());
         String after = line.substring(cm.end());
         // 坐标是英文句子里的宾语时，会残留一个 "at"；中文里是 "位于…的"，不需要额外处理
-        before = before.replaceAll("(?i)\\s+at\\s*$", " ");
-        after = after.replaceAll("(?i)^\\s*at\\b\\s*", " ");
+        before = BEFORE_AT.matcher(before).replaceAll(" ");
+        after = AFTER_AT.matcher(after).replaceAll(" ");
         String rest = collapse(before + " " + after);
         rest = rest.replace("[H]", " ").trim();
-        rest = rest.replaceAll("(?i)\\s+at\\s*$", "").replaceAll("(?i)^\\s*at\\s+", "").trim();
+        rest = BEFORE_AT.matcher(rest).replaceAll("").trim();
+        rest = LEADING_AT.matcher(rest).replaceAll("").trim();
 
         Matcher m;
         if ((m = find(EN_ITEM, rest)) != null) {
@@ -143,14 +149,14 @@ public final class FinderParse {
         }
         if ((m = find(ZH_BLOCK, rest)) != null) {
             String body = trim(m.group(1));
-            String count = firstMatch(body, "^(\\d+\\s*(?:个|组))");
+            Matcher cm2 = COUNT_PREFIX.matcher(body);
+            String count = cm2.find() ? cm2.group(1) : null;
             String label = count == null ? body : collapse(body.substring(count.length())).trim();
             return new Parsed(x, y, z, Kind.BLOCK, label.isEmpty() ? body : label, count);
         }
 
-        // 兜底：只知道坐标，名字用整行
-        String generic = rest.length() > 48 ? rest.substring(0, 48) : rest;
-        return new Parsed(x, y, z, Kind.UNKNOWN, generic.isEmpty() ? "?" : generic, null);
+        // 结构化格式都不匹配：不当 finder 结果，避免“最近的村庄位于 [x,y,z]”这类系统消息被画框
+        return null;
     }
 
     private static boolean anchored(String line) {
@@ -167,7 +173,7 @@ public final class FinderParse {
         if (s == null) {
             return null;
         }
-        String t = trim(s.replaceAll("[()（）]", " "));
+        String t = trim(BRACKETS.matcher(s).replaceAll(" "));
         if (t.isEmpty()) {
             return null;
         }
@@ -192,6 +198,6 @@ public final class FinderParse {
     }
 
     private static String collapse(String s) {
-        return s.replaceAll("\\s+", " ");
+        return WS.matcher(s).replaceAll(" ");
     }
 }

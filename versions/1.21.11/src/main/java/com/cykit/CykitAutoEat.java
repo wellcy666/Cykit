@@ -18,6 +18,9 @@ import java.util.Set;
  *
  * <p>只在快捷栏里找（和原版“能直接吃”的范围一致，不动背包、不动副手），
  * 所以不会出现“把副手的图腾换走”这种副作用。
+ *
+ * <p>只有“正在使用食物”且使用键是 mod 自己按下的才算自动进食（供禁用减速用）；
+ * 举盾 / 拉弓 / 钓鱼等非食物使用不置位，也不会被松手逻辑打断。
  */
 public final class CykitAutoEat {
 
@@ -31,7 +34,10 @@ public final class CykitAutoEat {
             "minecraft:suspicious_stew"
     );
 
+    /** 自动进食正在按住使用键（给禁用减速用）。 */
     private static boolean holdingUse = false;
+    /** 使用键是不是 mod 按下的（只有自己按的才在松手时去抬键）。 */
+    private static boolean pressedByMod = false;
 
     private CykitAutoEat() {
     }
@@ -56,8 +62,9 @@ public final class CykitAutoEat {
             return;
         }
         if (player.isUsingItem()) {
-            // 正在吃（或正在用别的东西），保持按住
-            holdingUse = true;
+            // 只有正在吃食物才算“自动进食中”；举盾 / 拉弓等非食物使用不置位
+            ItemStack using = player.getUseItem();
+            holdingUse = pressedByMod && using != null && using.get(DataComponents.FOOD) != null;
             return;
         }
         int slot = findFood(player);
@@ -74,13 +81,16 @@ public final class CykitAutoEat {
         }
         mc.options.keyUse.setDown(true);
         holdingUse = true;
+        pressedByMod = true;
     }
 
     private static void release(Minecraft mc) {
-        if (!holdingUse) {
+        boolean wasPressed = pressedByMod;
+        holdingUse = false;
+        pressedByMod = false;
+        if (!wasPressed) {
             return;
         }
-        holdingUse = false;
         KeyMapping use = mc.options.keyUse;
         if (use.isDown()) {
             use.setDown(false);

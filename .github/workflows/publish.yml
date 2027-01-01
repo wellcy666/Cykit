@@ -107,6 +107,15 @@ jobs:
         id: modver
         run: echo "ver=$(grep '^mod_version=' versions/${{ matrix.mc }}/gradle.properties | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
+      - name: Prepare changelog
+        id: notes
+        run: |
+          f="release-notes/${GITHUB_REF_NAME}.md"
+          if [ ! -f "$f" ]; then
+            printf '%s\n' "See the GitHub release notes." > "$f"
+          fi
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+
       - name: Upload to CurseForge
         if: env.CF_ID != ''
         uses: Kir-Antipov/mc-publish@v3.3
@@ -117,7 +126,7 @@ jobs:
           name: CYKit ${{ matrix.mc }} ${{ steps.modver.outputs.ver }}
           version: ${{ matrix.mc }}-${{ steps.modver.outputs.ver }}
           version-type: release
-          changelog: "See the GitHub release notes."
+          changelog-file: ${{ steps.notes.outputs.file }}
           loaders: fabric
           game-versions: ${{ matrix.mc }}
           java: ${{ matrix.java }}
@@ -131,11 +140,22 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           pattern: CYKit-*
           merge-multiple: true
           path: dist
+
+      - name: Prepare changelog
+        id: notes
+        run: |
+          f="release-notes/${GITHUB_REF_NAME}.md"
+          if [ ! -f "$f" ]; then
+            printf '%s\n' "CYKit ${GITHUB_REF_NAME}" > "$f"
+          fi
+          echo "file=$f" >> "$GITHUB_OUTPUT"
 
       - name: GitHub Release
         uses: Kir-Antipov/mc-publish@v3.3
@@ -145,6 +165,7 @@ jobs:
           name: CYKit ${{ github.ref_name }}
           version: ${{ github.ref_name }}
           version-type: release
+          changelog-file: ${{ steps.notes.outputs.file }}
           loaders: fabric
           game-versions: |
             1.21.8

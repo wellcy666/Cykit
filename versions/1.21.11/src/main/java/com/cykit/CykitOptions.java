@@ -23,12 +23,10 @@ import top.hendrixshen.magiclib.impl.malilib.config.option.MagicConfigString;
  */
 public final class CykitOptions {
 
-    /** 分类：Finder 高亮（渲染相关） */
+    /** 分类：Finder 高亮 */
     public static final String CAT_FINDER = "finder_highlight";
-    /** 分类：功能（自动切换鞘翅 / 自动图腾 / 禁用界面阴影 / 自动重连） */
+    /** 分类：功能（自动操作 / 移动与潜行 / 界面 / 连接与性能） */
     public static final String CAT_FEATURES = "features";
-    /** 分类：通用（打开设置热键） */
-    public static final String CAT_GENERIC = "generic";
     /** 分类：假人（Carpet /player 命令封装） */
     public static final String CAT_FAKE = "fake_players";
 
@@ -84,6 +82,15 @@ public final class CykitOptions {
 
     @Config(category = CAT_FEATURES)
     public static MagicConfigBooleanHotkeyed disableGuiShadow = FACTORY.newConfigBooleanHotkeyed("disableGuiShadow", false);
+
+    @Config(category = CAT_FEATURES)
+    public static MagicConfigBooleanHotkeyed cslThrottle = FACTORY.newConfigBooleanHotkeyed("cslThrottle", false);
+
+    @Config(category = CAT_FEATURES)
+    public static MagicConfigBooleanHotkeyed skipBotSkins = FACTORY.newConfigBooleanHotkeyed("skipBotSkins", false);
+
+    @Config(category = CAT_FEATURES)
+    public static MagicConfigBooleanHotkeyed skipJoinScreen = FACTORY.newConfigBooleanHotkeyed("skipJoinScreen", false);
 
     @Config(category = CAT_FEATURES)
     public static MagicConfigBooleanHotkeyed autoReconnect = FACTORY.newConfigBooleanHotkeyed("autoReconnect", false);
@@ -159,7 +166,6 @@ public final class CykitOptions {
 
     // ---------------- 通用 ----------------
 
-
     // ---------------- 假人（发 Carpet /player 命令，服务器需装 Carpet 或 Carpet Org Addition） ----------------
 
     @Config(category = CAT_FAKE)
@@ -174,21 +180,6 @@ public final class CykitOptions {
     @Config(category = CAT_FAKE)
     public static MagicConfigOptionList killMethod =
             FACTORY.newConfigOptionList("killMethod", KillMethod.DOUBLE_PRESS);
-
-    @Config(category = CAT_FAKE)
-    public static MagicConfigHotkey killBot = FACTORY.newConfigHotkey("killBot", "");
-
-    @Config(category = CAT_FAKE)
-    public static MagicConfigHotkey resetBotCounter = FACTORY.newConfigHotkey("resetBotCounter", "");
-
-    @Config(category = CAT_FAKE)
-    public static MagicConfigDouble killRange = FACTORY.newConfigDouble("killRange", 8.0, 1.0, 64.0, true);
-
-    @Config(category = CAT_GENERIC)
-    public static MagicConfigHotkey openConfig = FACTORY.newConfigHotkey("openConfig", "F,C");
-
-    private CykitOptions() {
-    }
 
     /** 下线方案：双击召唤键 / 专用下线热键，界面里点按钮循环切换。 */
     public enum KillMethod implements IConfigOptionListEntry {
@@ -221,5 +212,28 @@ public final class CykitOptions {
                 return DOUBLE_PRESS;
             }
         }
+    }
+
+    @Config(category = CAT_FAKE)
+    public static MagicConfigDouble killRange = FACTORY.newConfigDouble("killRange", 8.0, 1.0, 64.0, true);
+
+    @Config(category = CAT_FAKE)
+    public static MagicConfigHotkey killBot = FACTORY.newConfigHotkey("killBot", "");
+
+    @Config(category = CAT_FAKE)
+    public static MagicConfigHotkey resetBotCounter = FACTORY.newConfigHotkey("resetBotCounter", "");
+
+    @Config(category = CAT_FAKE)
+    public static MagicConfigBooleanHotkeyed inventoryItemBotsButton =
+            FACTORY.newConfigBooleanHotkeyed("inventoryItemBotsButton", false);
+
+    @Config(category = CAT_FAKE)
+    public static MagicConfigBooleanHotkeyed storageHistoryCache =
+            FACTORY.newConfigBooleanHotkeyed("storageHistoryCache", false);
+
+    @Config(category = CAT_FEATURES)
+    public static MagicConfigHotkey openConfig = FACTORY.newConfigHotkey("openConfig", "F,C");
+
+    private CykitOptions() {
     }
 }

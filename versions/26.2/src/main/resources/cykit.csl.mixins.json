@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.cykit.mixin.csl",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "CustomSkinLoaderThrottleMixin",
+    "CustomSkinLoaderSkipBotSkinsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

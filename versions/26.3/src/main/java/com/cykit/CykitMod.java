@@ -70,6 +70,8 @@ public class CykitMod implements ClientModInitializer {
         // 4) 时长/条数实时同步给结果仓库（顺带放两个调试开关：-Dcykit.autogui / -Dcykit.autoshot）
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             CykitValues.syncStore();
+            CykitBotStorage.Job.tick(client);
+            CykitBotStockWatcher.tick(client);
             debugHooks(client);
         });
 
@@ -88,7 +90,7 @@ public class CykitMod implements ClientModInitializer {
         CykitDragLists.register();
 
         log("loaded (MagicLib 配置): 配置界面走 MagicConfigGui，分类 = "
-                + CykitOptions.CAT_FINDER + " / " + CykitOptions.CAT_GENERIC);
+                + CykitOptions.CAT_FINDER + " / " + CykitOptions.CAT_FEATURES + " / " + CykitOptions.CAT_FAKE);
     }
 
     private static boolean autoGuiDone = false;

@@ -122,6 +122,21 @@ public final class CykitValues {
         return CykitOptions.disableGuiShadow.getBooleanValue();
     }
 
+    /** 限流 CustomSkinLoader 的线程池（装了这个 mod 才有效）。 */
+    public static boolean cslThrottle() {
+        return CykitOptions.cslThrottle.getBooleanValue();
+    }
+
+    /** 完全跳过假人的皮肤查询（装 CustomSkinLoader 才生效）。 */
+    public static boolean skipBotSkins() {
+        return CykitOptions.skipBotSkins.getBooleanValue();
+    }
+
+    /** 跳过进服/切维度时的「加载地形中」界面。 */
+    public static boolean skipJoinScreen() {
+        return CykitOptions.skipJoinScreen.getBooleanValue();
+    }
+
     public static boolean dragServers() {
         return CykitOptions.dragServers.getBooleanValue();
     }
@@ -223,7 +238,18 @@ public final class CykitValues {
     }
 
     /** 当前下线方案是否为「双击召唤键」（另一个方案是专用下线热键）。 */
+    /** 生存背包右侧是否显示「假人全物品」按钮。 */
+    public static boolean inventoryItemBotsButton() {
+        return CykitOptions.inventoryItemBotsButton.getBooleanValue();
+    }
+
+    /** 假人存入历史记录里是否缓存并显示物品库存。 */
+    public static boolean storageHistoryCache() {
+        return CykitOptions.storageHistoryCache.getBooleanValue();
+    }
+
     public static boolean doublePressKill() {
         return CykitOptions.killMethod.getOptionListValue() == CykitOptions.KillMethod.DOUBLE_PRESS;
     }
+
 }

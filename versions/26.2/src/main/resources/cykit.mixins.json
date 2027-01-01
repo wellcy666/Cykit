@@ -5,6 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "ScreenMixin",
+    "ScreenInvoker",
+    "ContainerScreenAccessor",
+    "InventoryScreenMixin",
+    "MinecraftMixin",
     "ConnectScreenMixin",
     "DisconnectedScreenMixin",
     "LivingEntityMixin",

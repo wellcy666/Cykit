@@ -124,13 +124,27 @@ public final class CykitRenderer {
         edge(vc, mat, x1, y1, z2, x1, y2, z2, r, g, bl, a);
     }
 
-    /** 1.21.11 的线段顶点必须带 LineWidth。 */
+    /**
+     * 1.21.11 的线段顶点必须带 LineWidth。
+     * 顶点里的 Normal 并不是真的法线：着色器用 {@code Position + Normal} 算出线段的屏幕方向再做法线方向偏移，
+     * 所以要填这条边的单位方向向量（和原版 ShapeRenderer 一致）；填固定 (0,1,0) 会让横边/斜边展开方向错掉。
+     */
     private static void edge(VertexConsumer vc, Matrix4f mat,
                              float x1, float y1, float z1, float x2, float y2, float z2,
                              float r, float g, float b, float a) {
         float width = (float) CykitValues.outlineWidth();
-        vc.addVertex(mat, x1, y1, z1).setColor(r, g, b, a).setNormal(0.0f, 1.0f, 0.0f).setLineWidth(width);
-        vc.addVertex(mat, x2, y2, z2).setColor(r, g, b, a).setNormal(0.0f, 1.0f, 0.0f).setLineWidth(width);
+        float dx = x2 - x1;
+        float dy = y2 - y1;
+        float dz = z2 - z1;
+        float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (len < 1.0e-5f) {
+            len = 1.0f;
+        }
+        float nx = dx / len;
+        float ny = dy / len;
+        float nz = dz / len;
+        vc.addVertex(mat, x1, y1, z1).setColor(r, g, b, a).setNormal(nx, ny, nz).setLineWidth(width);
+        vc.addVertex(mat, x2, y2, z2).setColor(r, g, b, a).setNormal(nx, ny, nz).setLineWidth(width);
     }
 
     /** 该格里（或紧贴该格）的容器类实体；玩家与普通生物不算。 */

@@ -19,17 +19,18 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": "*",
     "minecraft": "~${minecraft_version}",
     "java": ">=25",
     "fabric-api": "*",
-    "malilib": ">=0.28.13",
-    "magiclib": ">=0.8.784"
+    "malilib": "*",
+    "magiclib": "*"
   },
   "suggests": {
     "modmenu": "*"
   },
   "mixins": [
-    "cykit.mixins.json"
+    "cykit.mixins.json",
+    "cykit.csl.mixins.json"
   ]
 }

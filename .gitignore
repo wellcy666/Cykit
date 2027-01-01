@@ -11,3 +11,4 @@ run/
 # 本地依赖 jar（体积大，需要时重新下载）
 libs/
 tools/gradle-*/
+test/

@@ -1,7 +1,6 @@
 package com.cykit.mixin;
 
 import com.cykit.CykitLocatorHeads;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.contextualbar.LocatorBarRenderer;
 import net.minecraft.resources.Identifier;

@@ -183,11 +183,6 @@ public final class FinderParse {
         return t;
     }
 
-    private static String firstMatch(String s, String regex) {
-        Matcher m = Pattern.compile(regex).matcher(s);
-        return m.find() ? m.group(1) : null;
-    }
-
     private static Matcher find(Pattern p, String s) {
         Matcher m = p.matcher(s);
         return m.find() ? m : null;

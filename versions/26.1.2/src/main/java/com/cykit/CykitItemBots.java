@@ -12,7 +12,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import top.hendrixshen.magiclib.api.malilib.config.MagicConfigManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -153,10 +152,6 @@ public final class CykitItemBots {
             }
         }
         return base;
-    }
-
-    private static String nextName(Minecraft mc, int n) {
-        return nextFreeName(mc, n, null);
     }
 
     /** 全物品取货面板。 */

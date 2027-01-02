@@ -12,7 +12,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import top.hendrixshen.magiclib.api.malilib.config.MagicConfigManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -153,10 +152,6 @@ public final class CykitItemBots {
             }
         }
         return base;
-    }
-
-    private static String nextName(Minecraft mc, int n) {
-        return nextFreeName(mc, n, null);
     }
 
     /** 全物品取货面板。 */
@@ -470,7 +465,6 @@ public final class CykitItemBots {
         // ---- 26.x 渲染（GuiGraphics）----
         @Override
         public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            this.renderBackground(g, mouseX, mouseY, partialTick);
             super.render(g, mouseX, mouseY, partialTick);
             // 背景（含模糊）已由基类 extractRenderStateWithTooltipAndSubtitles 先调 extractBackground 画过，
             // 这里不能再调一次：模糊一帧只能做一次，重复调用会抛 "Can only blur once per frame"

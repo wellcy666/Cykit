@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import top.hendrixshen.magiclib.api.malilib.config.MagicConfigHandler;
 import top.hendrixshen.magiclib.api.malilib.config.MagicConfigManager;
 import top.hendrixshen.magiclib.impl.malilib.config.MagicConfigHandlerImpl;
-import top.hendrixshen.magiclib.impl.malilib.config.gui.MagicConfigGui;
 
 import fi.dy.masa.malilib.config.ConfigManager;
 import fi.dy.masa.malilib.event.InitializationHandler;

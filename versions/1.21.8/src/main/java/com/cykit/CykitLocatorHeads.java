@@ -3,7 +3,6 @@ package com.cykit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.resources.PlayerSkin;
 
 import java.util.UUID;

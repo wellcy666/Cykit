@@ -2,7 +2,6 @@ package com.cykit;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
@@ -368,7 +367,6 @@ public final class CykitBotHistory {
 
         @Override
         public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-            this.renderBackground(g, mouseX, mouseY, partialTick);
             super.render(g, mouseX, mouseY, partialTick);
 
             g.fill(panelX - 4, panelY + 4, panelX + panelW + 4, panelY + panelH + 6, 0x66000000);
